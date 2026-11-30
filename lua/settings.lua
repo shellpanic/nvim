@@ -3,9 +3,13 @@ local opt = vim.opt
 
 vim.g.mapleader = "-"
 
--- Keep mapping-prefix menus open until a key is chosen or Escape is pressed.
+-- A half-typed mapping gives up after timeoutlen instead of waiting forever. The
+-- which-key popup is unaffected: it stays open until a key is chosen or Escape is
+-- pressed. With timeout off, any prefix that missed the popup (e.g. right after
+-- leaving terminal mode) hung with the key in the showcmd area and no feedback.
 -- Terminal key codes still use the separate ttimeout/ttimeoutlen settings.
-opt.timeout = false
+opt.timeout = true
+opt.timeoutlen = 1000
 
 -- Disable unused providers to silence health warnings
 vim.g.loaded_perl_provider = 0

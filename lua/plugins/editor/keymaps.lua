@@ -81,8 +81,12 @@ local to_normal = "<C-\\><C-n>"
 -- This global mapping catches that case and opens the popup directly. Its desc
 -- contains "which-key-trigger" so which-key still installs its own buffer-local
 -- triggers (which take precedence) and leaves this mapping out of the menu.
+-- It goes through :WhichKey rather than require("which-key").show(): the command
+-- lazy-loads the plugin and finishes which-key's (deferred) setup first, while
+-- show() crashed when `-` was pressed before that setup had run.
 vim.keymap.set({ "n", "x" }, "<Leader>", function()
-   require("which-key").show({ keys = vim.g.mapleader })
+   local mode = vim.fn.mode():find("^[vV\22]") and "x" or "n"
+   vim.cmd("WhichKey " .. mode .. " " .. vim.g.mapleader)
 end, { nowait = true, silent = true, desc = "which-key-trigger (leader fallback)" })
 
 term_map("<C-t>", to_normal, "Enter Neovim normal mode")

@@ -6,6 +6,9 @@ vim.keymap.set("n", "<leader>me", ":Smoji<CR>", { silent = true, desc = "Misc: E
 vim.keymap.set("i", "<C-e>", ":Smoji<CR>", { silent = true, desc = "Misc: Emoji picker (Smoji)" })
 vim.keymap.set("t", "<C-e>", ":Smoji<CR>", { silent = true, desc = "Misc: Emoji picker (Smoji)" })
 
+-- Color picker (phrase: m+c = "misc color")
+vim.keymap.set("n", "<leader>mc", "<Cmd>PickColor<CR>", { silent = true, desc = "Misc: Color picker" })
+
 -- Remote SSH workspaces
 vim.keymap.set("n", "<leader>mrc", "<Cmd>RemoteSSHFSConnect<CR>", { silent = true, desc = "Remote: Connect" })
 vim.keymap.set("n", "<leader>mrd", "<Cmd>RemoteSSHFSDisconnect<CR>", { silent = true, desc = "Remote: Disconnect" })
