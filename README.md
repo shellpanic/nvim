@@ -97,6 +97,9 @@ Ruff diagnostics are provided by Ruff LSP; nvim-lint is reserved for tools witho
   - `Alt-Left/Down/Up/Right`: jump straight to the window in that direction.
   - `Alt-w`: acts as the `Ctrl-w` window prefix, e.g. `Alt-w` `v` splits, `Alt-w` `q` closes.
   - `Alt-J` / `Alt-K`: previous/next tab, mirroring `Shift-j` / `Shift-k` in normal mode.
+- lazygit / lazydocker: `-tg` / `-td` open them in their own tab, jump to that tab when it is already open
+  elsewhere, and close it only when you are already in it (`q` in normal mode closes it as well). They are kept
+  separate from the numbered shell terminals, so `-tt` / `-tb` always give you a shell.
 - Clipboard history: `-sr` opens the current session's yank history. History intentionally stays in memory so copied
   credentials are not persisted to disk.
 - Git review: `-go` opens the repository diff, while `]h` and `[h` move between hunks in a file.
