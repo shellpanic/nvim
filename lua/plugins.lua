@@ -48,4 +48,5 @@ return require("lazy").setup({
    require("plugins.misc.devcontainer"),
    require("plugins.misc.remote-sshfs"),
    require("plugins.misc.smoji"),
+   require("plugins.misc.color-picker"),
 })

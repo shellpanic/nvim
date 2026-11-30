@@ -71,6 +71,24 @@ end
 
 local to_normal = "<C-\\><C-n>"
 
+-- Leader fallback for which-key.
+-- which-key opens its popup through buffer-local `<Leader>` trigger mappings, and
+-- it removes them for a moment whenever the mode changes while keys are still
+-- queued. Leaving terminal mode is exactly that: `<C-t>` (or `<A-->`) followed by
+-- `-` arrives in one batch, especially while the terminal is busy streaming output
+-- (claude, codex, a running script). The `-` then fell through to plain Neovim,
+-- which, with `timeout` off, waited forever with `-` in the corner and no popup.
+-- This global mapping catches that case and opens the popup directly. Its desc
+-- contains "which-key-trigger" so which-key still installs its own buffer-local
+-- triggers (which take precedence) and leaves this mapping out of the menu.
+-- It goes through :WhichKey rather than require("which-key").show(): the command
+-- lazy-loads the plugin and finishes which-key's (deferred) setup first, while
+-- show() crashed when `-` was pressed before that setup had run.
+vim.keymap.set({ "n", "x" }, "<Leader>", function()
+   local mode = vim.fn.mode():find("^[vV\22]") and "x" or "n"
+   vim.cmd("WhichKey " .. mode .. " " .. vim.g.mapleader)
+end, { nowait = true, silent = true, desc = "which-key-trigger (leader fallback)" })
+
 term_map("<C-t>", to_normal, "Enter Neovim normal mode")
 term_map("<A-t>", to_normal, "Enter Neovim normal mode")
 -- Alt + the leader key opens the leader popup without leaving the terminal window first
@@ -78,7 +96,7 @@ term_map(
    "<A-" .. vim.g.mapleader .. ">",
    to_normal .. vim.g.mapleader,
    "Start a leader mapping",
-   { remap = true } -- the trailing leader key must hit the normal-mode mappings
+   { remap = true } -- the trailing leader key must reach the leader fallback above
 )
 term_map("<A-w>", to_normal .. "<C-w>", "Window command prefix")
 

@@ -69,12 +69,21 @@ Formatter and linter defaults are read from `$DEVTOOLS_CONFIG_HOME`, defaulting 
 or `~/.config/devtools`:
 
 - `ruff.toml`
-- `yamllint.yaml`
-- `markdownlint.yaml`
+- `yamllint.yaml` (nvim-lint)
+- `yamlfmt.yaml` (conform, YAML format on save)
+- `markdownlint.yaml` (nvim-lint, and conform `markdownlint --fix` on save – Markdown uses prettier only when the
+  project has a prettier config)
 - `stylua.toml`
-- `prettier.json`
+- `prettier.json` (conform: TS/JS/JSON/CSS/HTML/Vue/GraphQL – see below)
 
 Project-local configuration files take precedence. Set `DEVTOOLS_CONFIG_HOME` to use a different central directory.
+
+Prettier on save is opt-in inside a git repository: files are formatted only when the project has its own prettier
+config (`.prettierrc*`, `prettier.config.*` or a `prettier` key in `package.json`), so a repo formatted some other
+way is never rewritten on save (there is no LSP fallback for those files either). Outside a repository,
+`prettier.json` applies. To opt a project in, copy `prettier.json` to its root as `.prettierrc.json`.
+`:ConformFormat` (`<Leader>cf`) always formats; `:FormatDisable` / `:FormatDisable!` (buffer only) and
+`:FormatEnable` switch format on save off and on.
 Ruff diagnostics are provided by Ruff LSP; nvim-lint is reserved for tools without an active LSP integration.
 
 ## Plugin-specific notes
@@ -88,6 +97,9 @@ Ruff diagnostics are provided by Ruff LSP; nvim-lint is reserved for tools witho
   - `Alt-Left/Down/Up/Right`: jump straight to the window in that direction.
   - `Alt-w`: acts as the `Ctrl-w` window prefix, e.g. `Alt-w` `v` splits, `Alt-w` `q` closes.
   - `Alt-J` / `Alt-K`: previous/next tab, mirroring `Shift-j` / `Shift-k` in normal mode.
+- lazygit / lazydocker: `-tg` / `-td` open them in their own tab, jump to that tab when it is already open
+  elsewhere, and close it only when you are already in it (`q` in normal mode closes it as well). They are kept
+  separate from the numbered shell terminals, so `-tt` / `-tb` always give you a shell.
 - Clipboard history: `-sr` opens the current session's yank history. History intentionally stays in memory so copied
   credentials are not persisted to disk.
 - Git review: `-go` opens the repository diff, while `]h` and `[h` move between hunks in a file.

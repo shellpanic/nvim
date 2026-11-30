@@ -45,6 +45,7 @@ local project_configs = {
    },
    stylua = { names = { ".stylua.toml", "stylua.toml" } },
    yamllint = { names = { ".yamllint", ".yamllint.yaml", ".yamllint.yml" } },
+   yamlfmt = { names = { ".yamlfmt", ".yamlfmt.yaml", ".yamlfmt.yml", "yamlfmt.yaml", "yamlfmt.yml" } },
 }
 
 local function file_exists(path)
